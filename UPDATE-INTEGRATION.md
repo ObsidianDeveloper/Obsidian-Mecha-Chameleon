@@ -12,7 +12,7 @@ This is a modified, unofficial build of [Meccha Camouflage](https://github.com/a
 - `SHA256SUMS.txt`: download checksums.
 - `Third-party-notices.zip`: component licenses and notices.
 
-The application continues to validate the license saved by the separate activation application. There is no license-entry field in this app. License files, signing keys, caches and personal settings are never release assets.
+Starting with 1.0.1, the application opens only through Obsidian Launcher 2.1.3 or later. Enter and activate the license in that launcher, then select Launch. The app receives a one-use, DPAPI-protected handoff, verifies its actual parent's signed executable, and validates the key with the existing Chamo licensing service before opening. There is no license-entry field in the app. Periodic license checks remain enabled. License files, private signing keys, caches and personal settings are never release assets.
 
 ## Build
 
@@ -41,4 +41,6 @@ The envelope has `payload` (the exact signed UTF-8 JSON string) and a hexadecima
 
 A launcher integration must register this product separately, isolate its installation and license state, retain signature/expiry/hash/rollback checks, and explicitly permit the portable binary size (up to 1 GiB). The existing production launcher's 256 MiB default is retained for its other products.
 
-The release does not advertise the Overwatch launcher authentication protocol: this app uses its existing separately saved Chamo license. The current production launcher still needs a Mecha Chameleon product entry and a compatible activation/start path. Publishing this manifest does not automatically add a game to its UI.
+From 1.0.1, signed metadata also requires `launcherProtocol: 1`, `launcherUiProtocol: 1` and `mechaLauncherProtocol: 1`. Launcher 2.1.3 registers `mecha-chameleon`, installs into `%LOCALAPPDATA%\Obsidian\MechaChameleon`, and supports a package up to 1 GiB. Other products retain their existing bounds and licensing. Do not register the older standalone 1.0.0 package for this handoff.
+
+The launcher stores a remembered key only when requested. The app uses its received key in memory and never falls back to a stored key to bypass the launcher. The bundle-verification command remains available for release checks; it does not open the UI or authorize game actions.
